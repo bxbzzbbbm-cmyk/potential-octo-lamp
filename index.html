@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RAM Checker API</title>
+</head>
+<body>
+  <h2>RAM Checker</h2>
+  <pre id="output">Loading...</pre>
+
+  <script>
+    // Allowed RAM values (MB)
+    const ramPool = [512, 1024, 1024, 512, 2048, 4096];
+
+    function getRandomRam() {
+      return ramPool[Math.floor(Math.random() * ramPool.length)];
+    }
+
+    function handleRequest() {
+      const path = window.location.pathname;
+
+      // Simulated API endpoint
+      if (path.includes("/api/get-ram/index.html")) {
+        const response = {
+          success: true,
+          ramMB: getRandomRam()
+        };
+
+        document.body.innerHTML = "<pre>" + JSON.stringify(response, null, 2) + "</pre>";
+        return;
+      }
+
+      // Normal UI mode
+      document.getElementById("output").textContent =
+        "Open /api/get-ram/index.html to get RAM JSON response.";
+    }
+
+    handleRequest();
+  </script>
+</body>
+</html>
